@@ -65,12 +65,65 @@
     </script>
     <link rel="stylesheet" href="styles.css?v=21">
     <link rel="stylesheet" href="glass.css?v=1">
-    <link rel="stylesheet" href="epic.css?v=1">
+    <link rel="stylesheet" href="epic.css?v=2">
     <script type="module" src="script.js?v=14"></script>
     <script type="module" src="epic.js?v=1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <dialog class="event-dialog" id="upcoming-event" aria-labelledby="event-title">
+      <button class="event-dialog-close" type="button" aria-label="Close event announcement" autofocus>
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="event-dialog-heading">
+        <p class="event-eyebrow">Free conference · Registration required</p>
+        <h2 id="event-title">Virginia <em>In Focus!</em></h2>
+        <p class="event-subtitle">Maximize Your 2026 Tax Return / Tax Code W2 and 1099</p>
+      </div>
+      <div class="event-dialog-main">
+        <div class="event-details">
+          <p class="event-speakers">Featuring Margaret Yiadom, Mr. Paul Samakow, and Dr. Mary Samba.</p>
+          <dl class="event-facts">
+            <div>
+              <dt>Date &amp; time</dt>
+              <dd>Friday, December 11, 2026<br>5:00 PM EST</dd>
+            </div>
+            <div>
+              <dt>Venue</dt>
+              <dd>Franconia/Springfield Government Center<br>7130 Silver Lake Blvd., Alexandria, VA 22315</dd>
+            </div>
+          </dl>
+          <a
+            class="event-register"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdstA4P6DGiZkNklZbsaqtAiQ73nZ5gR-DMhKVH_NDKXvu84Q/viewform"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Register free <span aria-hidden="true">↗</span>
+          </a>
+          <p class="event-registration-note">Registration is required. You can also scan the flyer to register.</p>
+        </div>
+        <div class="event-flyer">
+          <img
+            src="/virginia-in-focus-flyer.jpeg"
+            alt="Virginia In Focus conference flyer with speaker portraits, venue details, and a registration QR code"
+            width="768"
+            height="1024"
+          >
+        </div>
+      </div>
+      <section class="event-countdown" aria-label="Countdown to the Virginia In Focus conference">
+        <p class="event-countdown-heading">The conference starts in</p>
+        <div class="event-countdown-grid" role="timer" aria-live="off" aria-label="Time remaining">
+          <div class="event-countdown-unit"><span id="event-days">00</span><span>Days</span></div>
+          <div class="event-countdown-unit"><span id="event-hours">00</span><span>Hours</span></div>
+          <div class="event-countdown-unit"><span id="event-minutes">00</span><span>Minutes</span></div>
+          <div class="event-countdown-unit"><span id="event-seconds">00</span><span>Seconds</span></div>
+        </div>
+        <p class="event-countdown-date">Friday, December 11 · 5:00 PM EST</p>
+      </section>
+    </dialog>
 
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <header class="site-header">

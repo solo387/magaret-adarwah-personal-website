@@ -1,3 +1,53 @@
+const eventDialog = document.querySelector("#upcoming-event");
+const eventDialogClose = document.querySelector(".event-dialog-close");
+const eventStartsAt = new Date("2026-12-11T17:00:00-05:00").getTime();
+const eventCountdownParts = {
+  days: document.querySelector("#event-days"),
+  hours: document.querySelector("#event-hours"),
+  minutes: document.querySelector("#event-minutes"),
+  seconds: document.querySelector("#event-seconds"),
+};
+
+if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
+  let countdownTimer;
+
+  function updateEventCountdown() {
+    const remaining = eventStartsAt - Date.now();
+    if (remaining <= 0) {
+      window.clearInterval(countdownTimer);
+      if (eventDialog.open) eventDialog.close();
+      return;
+    }
+
+    const days = Math.floor(remaining / 86_400_000);
+    const hours = Math.floor((remaining % 86_400_000) / 3_600_000);
+    const minutes = Math.floor((remaining % 3_600_000) / 60_000);
+    const seconds = Math.floor((remaining % 60_000) / 1_000);
+
+    if (eventCountdownParts.days) eventCountdownParts.days.textContent = String(days).padStart(2, "0");
+    if (eventCountdownParts.hours) eventCountdownParts.hours.textContent = String(hours).padStart(2, "0");
+    if (eventCountdownParts.minutes) eventCountdownParts.minutes.textContent = String(minutes).padStart(2, "0");
+    if (eventCountdownParts.seconds) eventCountdownParts.seconds.textContent = String(seconds).padStart(2, "0");
+  }
+
+  eventDialogClose.addEventListener("click", () => eventDialog.close());
+  eventDialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      eventDialog.close();
+    }
+  });
+  eventDialog.addEventListener("click", (event) => {
+    if (event.target === eventDialog) eventDialog.close();
+  });
+
+  if (Date.now() < eventStartsAt) {
+    updateEventCountdown();
+    eventDialog.showModal();
+    countdownTimer = window.setInterval(updateEventCountdown, 1_000);
+  }
+}
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 const mobileNavigationQuery = window.matchMedia("(max-width: 820px)");
