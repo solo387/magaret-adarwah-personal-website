@@ -1,4 +1,4 @@
-@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 @import "@fontsource-variable/source-serif-4/opsz.css";
 @import "@fontsource-variable/source-serif-4/opsz-italic.css";
 
@@ -11,7 +11,7 @@
 :root {
   /* Typography: Source Serif 4 (display) + Inter (text) — clear, authoritative, highly legible */
   --display: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --body: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --gold: #b3924f;
   --gold-soft: #e6d3a6;
   --gold-line: linear-gradient(90deg, #b3924f, #e6d3a6 60%, transparent);
@@ -20,8 +20,8 @@
 
 /* ---------- Typography: calmer, more formal ---------- */
 body {
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.75;
   font-feature-settings: "kern", "liga", "calt";
   text-rendering: optimizeLegibility;
 }
@@ -720,4 +720,133 @@ h3 {
   .event-register {
     transition: none;
   }
+}
+
+body :is(
+  .hero-intro,
+  .approach-copy > p,
+  .coverage-heading > p,
+  .guide-heading > p:last-child,
+  .about-copy > p:not(.eyebrow),
+  .moments-copy > p:last-child,
+  .contact-copy > p:not(.eyebrow)
+) {
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+body :is(
+  .hero-note p,
+  .fact p,
+  .step-card p,
+  .coverage-card p,
+  .guide-result-copy > p,
+  .guide-questions li,
+  .faq-item > p,
+  .contact-detail a,
+  .contact-detail p,
+  .more-services-list span,
+  .event-speakers,
+  .event-facts dd
+) {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+body :is(
+  .primary-navigation a,
+  .button,
+  .button-outline,
+  .text-link,
+  .coverage-card > a,
+  .topic-button,
+  .moments-filter-button,
+  .photo-lightbox-close,
+  .photo-lightbox-nav,
+  .guide-footer .button,
+  .event-register,
+  .mobile-contact-bar a,
+  .contact-form input,
+  .contact-form select
+) {
+  font-size: 16px;
+}
+
+body :is(
+  .portrait-caption,
+  .moments-video-caption,
+  .moments-photo figcaption,
+  .photo-lightbox-footer p,
+  .more-services-list strong,
+  .faq-item summary
+) {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body :is(
+  .eyebrow,
+  .guide-step,
+  .guide-privacy,
+  .guide-result-label,
+  .guide-questions h4,
+  .event-eyebrow,
+  .event-facts dt,
+  .contact-form label,
+  .contact-detail-label,
+  .footer-links h2
+) {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+body :is(
+  .emblem-copy strong,
+  .emblem-copy small,
+  .hero-floating-note strong,
+  .hero-floating-note small,
+  .hero-stamp,
+  .about-photo-label,
+  .coverage-index,
+  .step-number,
+  .fact strong
+) {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+body :is(
+  .coverage-note,
+  .guide-disclaimer,
+  .contact-privacy,
+  .contact-copy > .contact-privacy,
+  .contact-form .form-note,
+  .event-registration-note,
+  .event-countdown-date,
+  .footer-brand > p,
+  .footer-bottom p,
+  .footer-links a,
+  .footer-links span,
+  .photo-lightbox-toolbar,
+  .moments-gallery-count
+) {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body :is(.event-countdown-heading) {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+body :is(.event-countdown-unit span:last-child, .moments-filter-button span) {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+body :is(.footer-social) {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
 }
