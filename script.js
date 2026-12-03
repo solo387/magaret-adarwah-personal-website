@@ -1,6 +1,7 @@
 const eventDialog = document.querySelector("#upcoming-event");
 const eventDialogClose = document.querySelector(".event-dialog-close");
 const eventAnnouncement = document.querySelector("#event-announcement");
+const eventJotform = document.querySelector("[data-jotform-form]");
 const eventStartsAt = new Date("2026-12-11T17:00:00-05:00").getTime();
 const eventCountdownParts = {
   days: document.querySelectorAll("#event-days, [data-event-count='days']"),
@@ -11,6 +12,20 @@ const eventCountdownParts = {
 
 if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
   let countdownTimer;
+
+  function loadEventJotform() {
+    if (!(eventJotform instanceof HTMLElement) || eventJotform.dataset.loading === "true") return;
+    eventJotform.dataset.loading = "true";
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://www.jotform.com/jsform/263362129186056";
+    script.async = true;
+    script.addEventListener("error", () => {
+      script.remove();
+      eventJotform.dataset.loading = "false";
+    }, { once: true });
+    eventJotform.append(script);
+  }
 
   function updateEventCountdown() {
     const remaining = eventStartsAt - Date.now();
@@ -35,7 +50,10 @@ if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
   eventDialogClose.addEventListener("click", () => eventDialog.close());
   document.querySelectorAll("[data-open-event]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!eventDialog.open && Date.now() < eventStartsAt) eventDialog.showModal();
+      if (!eventDialog.open && Date.now() < eventStartsAt) {
+        eventDialog.showModal();
+        loadEventJotform();
+      }
     });
   });
   eventDialog.addEventListener("keydown", (event) => {
