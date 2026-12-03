@@ -1458,12 +1458,22 @@ body {
   font-size: 11px;
 }
 
+.event-announcement-actions {
+  display: grid;
+  justify-items: stretch;
+  gap: 4px;
+}
+
 .event-announcement-open {
+  display: inline-flex;
   min-height: 46px;
+  align-items: center;
+  justify-content: center;
   padding-inline: 16px;
   border: 1px solid var(--cream);
   background: var(--cream);
   color: var(--forest-deep);
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -1471,6 +1481,22 @@ body {
   border-color: #fff;
   background: #fff;
   color: var(--forest-deep);
+}
+
+.event-announcement-details {
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.event-announcement-details:hover {
+  color: #f0d7c5;
 }
 
 @media (max-width: 1100px) {
@@ -1503,7 +1529,7 @@ body {
     grid-column: 1 / -1;
   }
 
-  .event-announcement-open {
+  .event-announcement-actions {
     grid-column: 2;
     grid-row: 1;
   }
@@ -1592,12 +1618,21 @@ body {
     font-size: clamp(22px, 7vw, 28px);
   }
 
-  .event-announcement-open {
+  .event-announcement-actions {
     grid-column: 2;
     grid-row: 1;
+    gap: 0;
+  }
+
+  .event-announcement-open {
     min-height: 38px;
     padding-inline: 10px;
     font-size: 11px;
+  }
+
+  .event-announcement-details {
+    min-height: 32px;
+    font-size: 10px;
   }
 
   .coverage-image {
