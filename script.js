@@ -1,11 +1,12 @@
 const eventDialog = document.querySelector("#upcoming-event");
 const eventDialogClose = document.querySelector(".event-dialog-close");
+const eventAnnouncement = document.querySelector("#event-announcement");
 const eventStartsAt = new Date("2026-12-11T17:00:00-05:00").getTime();
 const eventCountdownParts = {
-  days: document.querySelector("#event-days"),
-  hours: document.querySelector("#event-hours"),
-  minutes: document.querySelector("#event-minutes"),
-  seconds: document.querySelector("#event-seconds"),
+  days: document.querySelectorAll("#event-days, [data-event-count='days']"),
+  hours: document.querySelectorAll("#event-hours, [data-event-count='hours']"),
+  minutes: document.querySelectorAll("#event-minutes, [data-event-count='minutes']"),
+  seconds: document.querySelectorAll("#event-seconds, [data-event-count='seconds']"),
 };
 
 if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
@@ -15,6 +16,7 @@ if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
     const remaining = eventStartsAt - Date.now();
     if (remaining <= 0) {
       window.clearInterval(countdownTimer);
+      if (eventAnnouncement instanceof HTMLElement) eventAnnouncement.hidden = true;
       if (eventDialog.open) eventDialog.close();
       return;
     }
@@ -24,13 +26,18 @@ if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
     const minutes = Math.floor((remaining % 3_600_000) / 60_000);
     const seconds = Math.floor((remaining % 60_000) / 1_000);
 
-    if (eventCountdownParts.days) eventCountdownParts.days.textContent = String(days).padStart(2, "0");
-    if (eventCountdownParts.hours) eventCountdownParts.hours.textContent = String(hours).padStart(2, "0");
-    if (eventCountdownParts.minutes) eventCountdownParts.minutes.textContent = String(minutes).padStart(2, "0");
-    if (eventCountdownParts.seconds) eventCountdownParts.seconds.textContent = String(seconds).padStart(2, "0");
+    eventCountdownParts.days.forEach((part) => { part.textContent = String(days).padStart(2, "0"); });
+    eventCountdownParts.hours.forEach((part) => { part.textContent = String(hours).padStart(2, "0"); });
+    eventCountdownParts.minutes.forEach((part) => { part.textContent = String(minutes).padStart(2, "0"); });
+    eventCountdownParts.seconds.forEach((part) => { part.textContent = String(seconds).padStart(2, "0"); });
   }
 
   eventDialogClose.addEventListener("click", () => eventDialog.close());
+  document.querySelectorAll("[data-open-event]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!eventDialog.open && Date.now() < eventStartsAt) eventDialog.showModal();
+    });
+  });
   eventDialog.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -43,8 +50,9 @@ if (eventDialog instanceof HTMLDialogElement && eventDialogClose) {
 
   if (Date.now() < eventStartsAt) {
     updateEventCountdown();
-    eventDialog.showModal();
     countdownTimer = window.setInterval(updateEventCountdown, 1_000);
+  } else if (eventAnnouncement instanceof HTMLElement) {
+    eventAnnouncement.hidden = true;
   }
 }
 

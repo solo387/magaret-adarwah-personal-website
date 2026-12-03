@@ -68,12 +68,18 @@
     <link rel="stylesheet" href="styles.css?v=22">
     <link rel="stylesheet" href="epic.css?v=3">
     <link rel="stylesheet" href="/assets/motion.css">
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js">
+    <link rel="modulepreload" href="/assets/moments/lib.js">
+    <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+    <link rel="modulepreload" href="/assets/moments/picture-develops/moment.js">
     <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
     <script type="module" src="script.js?v=14"></script>
     <script type="module" src="epic.js?v=1"></script>
     <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
+    <!-- Service page; burgundy and copper suit financial guidance; Source Serif 4 and Atkinson Hyperlegible Next; photo-led hero; moments: pinned-chapters on #approach and picture-develops on #coverage. -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <dialog class="event-dialog" id="upcoming-event" aria-labelledby="event-title">
@@ -82,7 +88,7 @@
       </button>
       <div class="event-dialog-heading">
         <p class="event-eyebrow">Free conference · Registration required</p>
-        <h2 id="event-title">Virginia <em>In Focus!</em></h2>
+        <h2 id="event-title">Virginia In Focus!</h2>
         <p class="event-subtitle">Maximize Your 2026 Tax Return / Tax Code W2 and 1099</p>
       </div>
       <div class="event-dialog-main">
@@ -130,7 +136,7 @@
     </dialog>
 
     <header class="site-header">
-      <div class="header-inner">
+      <div class="header-inner wrap">
         <a class="brand" href="#top" aria-label="Ablaze Financial Consulting home">
           <img
             src="ablaze-logo-520.webp"
@@ -160,8 +166,30 @@
       </div>
     </header>
 
+    <aside class="event-announcement" id="event-announcement" aria-labelledby="event-announcement-title">
+      <div class="event-announcement-inner wrap">
+        <div class="event-announcement-copy">
+          <p>Upcoming · Friday, December 11 · 5:00 PM EST</p>
+          <h2 id="event-announcement-title">Virginia In Focus!</h2>
+        </div>
+        <div class="event-announcement-countdown">
+          <p class="event-countdown-heading">Starts in</p>
+          <div class="event-countdown-grid" role="timer" aria-live="off" aria-label="Time remaining">
+            <div class="event-countdown-unit"><span data-event-count="days">--</span><span>Days</span></div>
+            <div class="event-countdown-unit"><span data-event-count="hours">--</span><span>Hours</span></div>
+            <div class="event-countdown-unit"><span data-event-count="minutes">--</span><span>Minutes</span></div>
+            <div class="event-countdown-unit"><span data-event-count="seconds">--</span><span>Seconds</span></div>
+          </div>
+          <p class="event-announcement-time">5:00 PM EST · Free registration</p>
+        </div>
+        <button class="event-announcement-open btn btn--primary" type="button" data-open-event aria-haspopup="dialog" aria-controls="upcoming-event">
+          View event details <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </aside>
+
     <main id="main-content">
-      <section class="hero" id="top" aria-labelledby="hero-title" data-enter>
+      <section class="hero wrap" id="top" aria-labelledby="hero-title" data-enter>
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Independent insurance guidance · Northern Virginia</p>
           <h1 id="hero-title">Insurance guidance<br>for <em>individuals and families.</em></h1>
@@ -195,51 +223,45 @@
         </div>
       </section>
 
-      <section class="approach section-shell section-pad" id="approach" aria-labelledby="approach-title">
-        <div class="section-heading">
-          <h2 id="approach-title">Insurance review</h2>
-          <img
-            class="approach-photo"
-            src="seminar-team-meeting.webp"
-            alt="Two colleagues discussing a topic at a meeting"
-            width="768"
-            height="1023"
-            loading="lazy"
-          >
-        </div>
-        <div class="approach-copy">
-          <p>
-            Life changes can affect the coverage you need. Margaret can review your current policies,
-            answer questions, and discuss other options only if there is a gap to address.
-          </p>
-          <a class="text-link text-link-dark" href="#about">Meet Margaret <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-number">01 <span aria-hidden="true">/</span></span>
-            <h3>Share your priorities</h3>
-            <p>Explain what prompted the conversation and what matters most to you.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-number">02 <span aria-hidden="true">/</span></span>
-            <h3>Review current coverage</h3>
-            <p>Look at existing policies, terms, and questions together.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-number">03 <span aria-hidden="true">/</span></span>
-            <h3>Discuss next steps</h3>
-            <p>If there is a gap, discuss options and trade-offs before deciding.</p>
-          </article>
+      <section class="approach section-pad" id="approach" aria-labelledby="approach-title" data-moment="pinned-chapters">
+        <div class="section-shell wrap mo-pc__grid">
+          <div class="mo-pc__text">
+            <h2 id="approach-title">How an insurance review works</h2>
+            <ol class="mo-pc__steps">
+              <li class="mo-pc__step">
+                <h3>Share your priorities</h3>
+                <p>Start with what prompted the conversation and the people or needs you want to plan for.</p>
+                <figure class="mo-pc__visual">
+                  <img src="seminar-team-meeting.webp" alt="Two colleagues discussing a topic at a meeting" width="768" height="1023" loading="lazy">
+                </figure>
+              </li>
+              <li class="mo-pc__step">
+                <h3>Review current coverage</h3>
+                <p>Look at the policies, benefits, terms, and questions you already have.</p>
+                <figure class="mo-pc__visual">
+                  <img src="seminar-presenter.webp" alt="A presenter speaking into a microphone during a seminar" width="768" height="1024" loading="lazy">
+                </figure>
+              </li>
+              <li class="mo-pc__step">
+                <h3>Discuss possible next steps</h3>
+                <p>If a gap needs attention, compare options and trade-offs before deciding.</p>
+                <figure class="mo-pc__visual">
+                  <img src="event-recognition-moment.webp" alt="Team members applaud during a recognition presentation" width="1024" height="768" loading="lazy">
+                </figure>
+              </li>
+            </ol>
+          </div>
+          <div class="mo-pc__visuals frame" aria-hidden="true"></div>
         </div>
       </section>
 
       <section class="coverage section-pad" id="coverage" aria-labelledby="coverage-title">
-        <div class="section-shell">
+        <div class="section-shell wrap">
           <div class="coverage-heading">
             <div>
               <h2 id="coverage-title">Life insurance, health coverage, and annuities</h2>
             </div>
-            <div class="coverage-image">
+            <div class="coverage-image" data-moment="picture-develops">
               <img
                 src="seminar-margaret-speaker.webp"
                 alt="Margaret speaking to attendees at a seminar"
@@ -281,12 +303,14 @@
       </section>
 
       <section class="guide-section section-pad" id="guide" aria-labelledby="guide-title">
-        <div class="section-shell">
-          <div class="guide-heading">
-            <h2 id="guide-title">Insurance questions<br><em>for your first conversation.</em></h2>
-            <p>Choose a topic to see useful questions to ask. Your selection stays in this browser.</p>
-          </div>
-          <div class="guide-card">
+        <div class="section-shell wrap">
+          <div class="guide-layout">
+            <div class="guide-heading">
+              <h2 id="guide-title">Insurance questions<br><em>for your first conversation.</em></h2>
+              <p>Choose a topic to see useful questions to ask. Your selection stays in this browser.</p>
+              <img class="guide-photo" src="seminar-team-colleagues.webp" alt="Two team members connect at a seminar" width="768" height="1023" loading="lazy">
+            </div>
+            <div class="guide-card">
             <div class="guide-topline">
               <span class="guide-step"><span class="guide-step-dot" aria-hidden="true"></span> Conversation guide</span>
             </div>
@@ -323,14 +347,16 @@
                 <a class="button button-primary btn btn--primary btn--xl" id="guide-contact" href="mailto:margaret@ablazesolutions.net?subject=Life%20insurance%20conversation">Request a conversation <span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="faq-section section-shell section-pad" id="faq" aria-labelledby="faq-title">
+      <section class="faq-section section-shell section-pad wrap" id="faq" aria-labelledby="faq-title">
         <div class="faq-heading">
           <h2 id="faq-title">Questions about insurance</h2>
           <p>What to expect and what to prepare.</p>
+          <img class="faq-photo" src="seminar-team-discussion.webp" alt="Guests gather and talk during a team event" width="768" height="1024" loading="lazy">
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -345,10 +371,18 @@
             <summary>Can we talk remotely?<span class="faq-icon" aria-hidden="true"></span></summary>
             <p>Remote conversations may be available where licensing allows. Reach out to discuss your location and what you’re looking for.</p>
           </details>
+          <details class="faq-item">
+            <summary>What happens during the free first conversation?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Use the time to explain your priorities and ask questions. Ask about any costs before agreeing to a later service or product.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Should I email health or policy details?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>No. Please keep sensitive health, financial, and policy details out of email. Arrange a conversation first and decide what you are comfortable sharing.</p>
+          </details>
         </div>
       </section>
 
-      <section class="about section-shell section-pad" id="about" aria-labelledby="about-title">
+      <section class="about section-shell section-pad wrap" id="about" aria-labelledby="about-title">
         <div class="about-portrait-wrap">
           <img
             src="seminar-margaret-presentation.webp"
@@ -375,25 +409,25 @@
       </section>
 
       <section class="moments section-pad" id="moments" aria-labelledby="moments-title">
-        <div class="moments-inner section-shell">
+        <div class="moments-inner section-shell wrap">
           <div class="moments-copy">
             <h2 id="moments-title">Team events and seminars</h2>
             <p>Photos and recordings from team meetings, seminars, and recognition events. Select a photo to view it up close.</p>
           </div>
-          <div class="moments-video-frame moments-video-frame--portrait">
-            <video
-              class="moments-video"
-              controls
-              playsinline
-              preload="none"
-              poster="margaret-seminar-presentation-poster.webp"
-              aria-label="Margaret presenting at a seminar"
-            >
-              <source src="margaret-seminar-presentation.mp4?v=1" type="video/mp4">
-              Your browser does not support embedded video. Please try opening this page in another browser.
-            </video>
-          </div>
-          <div class="moments-video-list" aria-label="More seminar videos">
+          <div class="moments-video-list" aria-label="Seminar recordings">
+            <div class="moments-video-frame moments-video-frame--portrait">
+              <video
+                class="moments-video"
+                controls
+                playsinline
+                preload="none"
+                poster="margaret-seminar-presentation-poster.webp"
+                aria-label="Margaret presenting at a seminar"
+              >
+                <source src="margaret-seminar-presentation.mp4?v=1" type="video/mp4">
+                Your browser does not support embedded video. Please try opening this page in another browser.
+              </video>
+            </div>
             <div class="moments-video-frame">
               <video
                 class="moments-video"
@@ -428,17 +462,12 @@
               <button class="moments-filter-button btn btn--secondary" type="button" data-gallery-filter="team" aria-pressed="false">Team</button>
               <button class="moments-filter-button btn btn--secondary" type="button" data-gallery-filter="recognition" aria-pressed="false">Recognition</button>
             </div>
-            <p class="moments-gallery-count" id="moments-gallery-count" role="status" aria-live="polite">Showing 33 photos</p>
+            <p class="moments-gallery-count" id="moments-gallery-count" role="status" aria-live="polite">Showing 8 photos</p>
           </div>
           <ul class="moments-gallery" aria-label="Photos from team meetings and seminars">
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-group.webp" alt="Ablaze team members seated together at a seminar" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-session.webp" alt="Team members sitting together during a seminar session" width="1024" height="768" loading="lazy">
               </figure>
             </li>
             <li data-category="team">
@@ -448,52 +477,7 @@
             </li>
             <li data-category="team">
               <figure class="moments-photo">
-                <img src="seminar-team-candid.webp" alt="Team members take a selfie together at a gathering" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="seminar-team-colleagues.webp" alt="Two team members share a moment at a seminar" width="768" height="1023" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
                 <img src="seminar-event-team.webp" alt="Ablaze team members pose together at an event" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="seminar-team-stage.webp" alt="Ablaze team members stand together on a seminar stage" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-audience.webp" alt="Team members attend a seminar with other participants" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-seated.webp" alt="Ablaze team members sit together before rows of seminar seats" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-group-photo.webp" alt="Ablaze team members pose together at a large conference" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="seminar-team-colleagues-two.webp" alt="Margaret shares a seminar moment with a colleague" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-attending.webp" alt="Team members connect with other conference attendees" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="seminar-team-latest-event.webp" alt="Ablaze team members gather for a group photo at an event" width="1024" height="768" loading="lazy">
               </figure>
             </li>
             <li data-category="recognition">
@@ -503,22 +487,7 @@
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
-                <img src="seminar-speaker-audience.webp" alt="A seminar speaker greets the audience from the front of the room" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-presenter.webp" alt="A presenter speaks into a microphone during a seminar" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
                 <img src="seminar-attendees-table.webp" alt="Seminar attendees sit together around a table" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-networking-table.webp" alt="Guests gather around tables during a team event" width="1024" height="768" loading="lazy">
               </figure>
             </li>
             <li data-category="recognition">
@@ -526,69 +495,9 @@
                 <img src="event-team-ceremony.webp" alt="Colleagues gather to recognize a team member at an event" width="1024" height="768" loading="lazy">
               </figure>
             </li>
-            <li data-category="recognition">
-              <figure class="moments-photo">
-                <img src="event-recognition-moment.webp" alt="Team members applaud during a recognition presentation" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="recognition">
-              <figure class="moments-photo">
-                <img src="event-team-celebration.webp" alt="Team members share a celebratory moment at an event" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-gathering-stage.webp" alt="Colleagues gather together during a seminar" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-team-colleagues.webp" alt="Colleagues stand together during a team event" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-networking.webp" alt="Guests connect during a team seminar" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-team-discussion.webp" alt="Guests gather and talk during a team event" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-conference-selfie.webp" alt="Team members take a group selfie at a conference" width="1024" height="768" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-team-portrait.webp" alt="A team member enjoys a sunny moment outdoors" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-audience-selfie.webp" alt="Margaret takes a selfie with fellow attendees at an event" width="768" height="1023" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-team-selfie.webp" alt="Margaret shares a smiling selfie with two colleagues" width="768" height="1023" loading="lazy">
-              </figure>
-            </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="event-stage-audience.webp" alt="An audience listens closely during a live seminar presentation" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-team-pose.webp" alt="Ablaze team members pose together for a clean group photograph" width="768" height="1024" loading="lazy">
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="event-crowd-selfie.webp" alt="A crowd of team members takes a group selfie together" width="768" height="1023" loading="lazy">
               </figure>
             </li>
             <li data-category="team">
@@ -612,11 +521,12 @@
       </section>
 
       <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
-        <div class="contact-inner section-shell">
+        <div class="contact-inner section-shell wrap">
           <div class="contact-copy">
             <h2 id="contact-title">Contact Margaret</h2>
             <p>First conversation: $0. Email or call Margaret to arrange a time.</p>
             <p class="contact-privacy">Please don’t email sensitive health, financial, or policy details. You can discuss what you’re comfortable sharing in a conversation.</p>
+            <img class="contact-photo" src="seminar-team-candid.webp" alt="Team members share a moment at a gathering" width="1024" height="768" loading="lazy">
             <div class="contact-actions">
               <a class="button button-light btn btn--primary btn--xl" href="mailto:margaret@ablazesolutions.net?subject=Request%20a%20conversation&amp;body=Hi%20Margaret%2C%0A%0AI%27d%20like%20to%20request%20a%20time%20to%20talk.%20Please%20let%20me%20know%20what%20works%20for%20you.%0A%0AThank%20you.">Request a conversation <span aria-hidden="true">↗</span></a>
               <a class="button button-contact-whatsapp btn btn--secondary" href="https://wa.me/qr/BQENWKMA5XZ5C1" target="_blank" rel="noreferrer">Message on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -672,7 +582,7 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-main section-shell">
+      <div class="footer-main section-shell wrap">
         <div class="footer-brand">
           <a class="brand" href="#top" aria-label="Ablaze Financial Consulting home">
             <img
@@ -687,7 +597,7 @@
           <a class="footer-social link" href="https://www.linkedin.com/in/margaret-yiadom-3b381825a" target="_blank" rel="noreferrer">LinkedIn profile</a>
         </div>
         <div class="footer-links">
-          <h2>Sections</h2>
+          <h3>Sections</h3>
           <a href="#approach">Approach</a>
           <a href="#coverage">Coverage</a>
           <a href="#faq">Questions</a>
@@ -696,14 +606,14 @@
           <a href="#contact">Contact</a>
         </div>
         <div class="footer-links">
-          <h2>Contact</h2>
+          <h3>Contact</h3>
           <a href="mailto:margaret@ablazesolutions.net">margaret@ablazesolutions.net</a>
           <a href="tel:+17033109458">(703) 310-9458</a>
           <a href="https://wa.me/qr/BQENWKMA5XZ5C1" target="_blank" rel="noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
           <span>Dumfries, Virginia</span>
         </div>
       </div>
-      <div class="footer-bottom section-shell">
+      <div class="footer-bottom section-shell wrap">
         <p>© <span id="current-year">2026</span> <a href="https://ablazefinancingllc.com/">Ablaze Financial Consulting LLC</a>. All rights reserved.</p>
         <p class="disclaimer">Website content is general information only and is not tax, legal, investment, or accounting advice. No website content binds coverage or guarantees approval. Illustrations and projections for life insurance, indexed universal life, and annuity products are not guarantees; actual results depend on the carrier, product terms, underwriting, and policy performance.</p>
       </div>
@@ -722,6 +632,7 @@
         Call Margaret
       </a>
     </nav>
+    <script type="module" src="/assets/moments/moments.js"></script>
     <section class="print-guide" id="printable-guide" aria-hidden="true">
       <p class="print-guide-brand">Ablaze Financial Consulting</p>
       <h1>Conversation checklist</h1>
