@@ -87,7 +87,7 @@ if (menuToggle && navigation) {
 
 const guideTopics = {
   life: {
-    label: "A GOOD PLACE TO START",
+    label: "Conversation prompts",
     prompt: "Who would you like your coverage to protect?",
     description: "There’s no quiz or right answer. These prompts can help you think about what you want to ask Margaret.",
     questions: [
@@ -98,7 +98,7 @@ const guideTopics = {
     subject: "Life insurance conversation",
   },
   health: {
-    label: "A GOOD PLACE TO START",
+    label: "Conversation prompts",
     prompt: "What matters most when you compare health plans?",
     description: "Think about the care you may need and the costs you want to understand before choosing a plan.",
     questions: [
@@ -109,7 +109,7 @@ const guideTopics = {
     subject: "Health coverage conversation",
   },
   annuities: {
-    label: "A GOOD PLACE TO START",
+    label: "Conversation prompts",
     prompt: "What should I understand before considering an annuity?",
     description: "Annuity terms can vary. A good first conversation is about how the details fit your own timeline and priorities.",
     questions: [
@@ -195,7 +195,6 @@ const momentsFilters = document.querySelector(".moments-filters");
 const momentsGalleryCount = document.querySelector("#moments-gallery-count");
 const photoLightbox = document.querySelector("#photo-lightbox");
 const lightboxImage = document.querySelector("#photo-lightbox-image");
-const lightboxCaption = document.querySelector("#photo-lightbox-caption");
 const lightboxCount = document.querySelector("#photo-lightbox-count");
 const lightboxClose = document.querySelector("#photo-lightbox-close");
 const lightboxPrevious = document.querySelector("#photo-lightbox-previous");
@@ -207,7 +206,6 @@ if (
   momentsGalleryCount &&
   photoLightbox instanceof HTMLDialogElement &&
   lightboxImage instanceof HTMLImageElement &&
-  lightboxCaption &&
   lightboxCount &&
   lightboxClose &&
   lightboxPrevious &&
@@ -246,15 +244,6 @@ if (
     momentsGalleryCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "photo" : "photos"}`;
   }
 
-  filterButtons.forEach((button) => {
-    const category = button.dataset.galleryFilter;
-    const count = category === "all"
-      ? photos.length
-      : photos.filter((photo) => photo.closest("li")?.dataset.category === category).length;
-    const countLabel = button.querySelector("[data-filter-count]");
-    if (countLabel) countLabel.textContent = String(count);
-  });
-
   momentsFilters.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest("button[data-gallery-filter]");
@@ -269,12 +258,10 @@ if (
     activePhotoIndex = (index + visiblePhotos.length) % visiblePhotos.length;
     const photo = visiblePhotos[activePhotoIndex];
     const image = photo.querySelector("img");
-    const caption = photo.querySelector("figcaption");
     if (!image) return;
 
     lightboxImage.src = image.currentSrc || image.src;
     lightboxImage.alt = image.alt;
-    lightboxCaption.textContent = caption?.textContent ?? image.alt;
     lightboxCount.textContent = `Photo ${activePhotoIndex + 1} of ${visiblePhotos.length}`;
   }
 
@@ -328,67 +315,13 @@ if (coverageGrid) {
   });
 }
 
-const tiltTargets = document.querySelectorAll("[data-tilt]");
-const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function resetTilt(target) {
-  target.style.setProperty("--tilt-x", "0deg");
-  target.style.setProperty("--tilt-y", "0deg");
-}
-
-if (finePointerQuery.matches) {
-  tiltTargets.forEach((target) => {
-    let tiltFrame = 0;
-
-    target.addEventListener("pointermove", (event) => {
-      if (reducedMotionQuery.matches) return;
-
-      if (tiltFrame) window.cancelAnimationFrame(tiltFrame);
-      tiltFrame = window.requestAnimationFrame(() => {
-        const bounds = target.getBoundingClientRect();
-        const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-        const intensity = target.classList.contains("hero-visual") ? 5 : 4;
-
-        target.style.setProperty("--tilt-x", `${(-vertical * intensity).toFixed(2)}deg`);
-        target.style.setProperty("--tilt-y", `${(horizontal * intensity).toFixed(2)}deg`);
-        tiltFrame = 0;
-      });
-    });
-
-    target.addEventListener("pointerleave", () => {
-      if (tiltFrame) window.cancelAnimationFrame(tiltFrame);
-      tiltFrame = 0;
-      resetTilt(target);
-    });
-  });
-}
-
-reducedMotionQuery.addEventListener("change", (event) => {
-  if (event.matches) tiltTargets.forEach(resetTilt);
-});
-
-const progressBar = document.querySelector(".scroll-progress span");
 const mobileContactBar = document.querySelector(".mobile-contact-bar");
 const contactActions = document.querySelector(".contact-actions");
 let scrollFrame = 0;
 
-let cachedScrollable = 0;
-function measureScrollable() {
-  cachedScrollable = document.documentElement.scrollHeight - window.innerHeight;
-}
-if ("ResizeObserver" in window) {
-  new ResizeObserver(measureScrollable).observe(document.body);
-}
-window.addEventListener("resize", measureScrollable);
-window.addEventListener("load", measureScrollable);
-measureScrollable();
-
 function updateScrollState() {
   scrollFrame = 0;
   const scrollY = window.scrollY;
-  const progress = cachedScrollable > 0 ? scrollY / cachedScrollable : 0;
   const viewportWidth = window.innerWidth;
 
   // Read layout first, then write, to avoid forced reflow.
@@ -398,10 +331,6 @@ function updateScrollState() {
     contactIsVisible = Boolean(contactBounds
       && contactBounds.top < window.innerHeight
       && contactBounds.bottom > 0);
-  }
-
-  if (progressBar) {
-    progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
   }
 
   document.querySelector(".site-header")?.classList.toggle("is-scrolled", scrollY > 12);
@@ -426,31 +355,6 @@ window.addEventListener("scroll", scheduleScrollStateUpdate, { passive: true });
 window.addEventListener("resize", scheduleScrollStateUpdate);
 menuToggle?.addEventListener("click", scheduleScrollStateUpdate);
 updateScrollState();
-
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealTargets = document.querySelectorAll(
-    ".site-header, .hero-copy, .hero-visual, .fact, .section-heading, .approach-copy, .step-card, .coverage-heading, .coverage-card, .coverage-note, .guide-heading, .guide-card, .faq-heading, .faq-item, .about-portrait-wrap, .about-copy, .moments-copy, .moments-video-frame, .contact-copy, .contact-details, .footer-brand, .footer-links, .footer-bottom",
-  );
-
-  revealTargets.forEach((element, index) => {
-    element.classList.add("reveal");
-    element.style.setProperty("--reveal-delay", `${(index % 3) * 80}ms`);
-  });
-
-  document.documentElement.classList.add("has-reveal");
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
-  );
-
-  revealTargets.forEach((element) => revealObserver.observe(element));
-}
 
 const currentYear = document.querySelector("#current-year");
 if (currentYear) {

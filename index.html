@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f7f2">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2a171d">
+    <meta name="page-type" content="service">
+    <meta name="site-kind" content="other">
     <meta
       name="description"
-      content="Thoughtful life insurance, health coverage, and annuity guidance from Ablaze Financial Consulting. Start with what you need—not a product."
+      content="Independent insurance guidance for individuals and families in Northern Virginia. Review life insurance, health coverage, and annuities with Margaret Yiadom."
     >
     <script>
       (function () {
@@ -20,12 +22,12 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ablaze Financial Consulting">
     <meta property="og:url" content="https://ablazefinancingllc.com/">
-    <meta property="og:title" content="Ablaze Financial Consulting | Clarity for what comes next">
+    <meta property="og:title" content="Ablaze Financial Consulting: Insurance guidance for families">
     <meta
       property="og:description"
-      content="Thoughtful life insurance, health coverage, and annuity guidance. Start with what you need—not a product."
+      content="Independent insurance guidance for individuals and families in Northern Virginia. Review life insurance, health coverage, and annuities with Margaret Yiadom."
     >
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta
       property="og:image"
       content="https://pub-689d757d3fe2430f901fccf55c4fa1b0.r2.dev/brand/ablaze-logo-horizontal-900.webp"
@@ -39,7 +41,7 @@
       content="https://pub-689d757d3fe2430f901fccf55c4fa1b0.r2.dev/brand/ablaze-logo-horizontal-900.webp"
     >
     <meta name="twitter:image:alt" content="Ablaze Financial Consulting logo">
-    <title>Ablaze Financial Consulting | Clarity for what comes next</title>
+    <title>Ablaze Financial Consulting: Insurance guidance for families</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script type="application/ld+json">
       {
@@ -63,17 +65,19 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=21">
-    <link rel="stylesheet" href="glass.css?v=1">
-    <link rel="stylesheet" href="epic.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="epic.css?v=3">
+    <link rel="stylesheet" href="/assets/motion.css">
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
     <script type="module" src="script.js?v=14"></script>
     <script type="module" src="epic.js?v=1"></script>
+    <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <dialog class="event-dialog" id="upcoming-event" aria-labelledby="event-title">
-      <button class="event-dialog-close" type="button" aria-label="Close event announcement" autofocus>
+      <button class="event-dialog-close btn btn--secondary" type="button" aria-label="Close event announcement" autofocus>
         <span aria-hidden="true">×</span>
       </button>
       <div class="event-dialog-heading">
@@ -95,7 +99,7 @@
             </div>
           </dl>
           <a
-            class="event-register"
+            class="event-register btn btn--primary btn--xl"
             href="https://docs.google.com/forms/d/e/1FAIpQLSdstA4P6DGiZkNklZbsaqtAiQ73nZ5gR-DMhKVH_NDKXvu84Q/viewform"
             target="_blank"
             rel="noreferrer"
@@ -116,16 +120,15 @@
       <section class="event-countdown" aria-label="Countdown to the Virginia In Focus conference">
         <p class="event-countdown-heading">The conference starts in</p>
         <div class="event-countdown-grid" role="timer" aria-live="off" aria-label="Time remaining">
-          <div class="event-countdown-unit"><span id="event-days">00</span><span>Days</span></div>
-          <div class="event-countdown-unit"><span id="event-hours">00</span><span>Hours</span></div>
-          <div class="event-countdown-unit"><span id="event-minutes">00</span><span>Minutes</span></div>
-          <div class="event-countdown-unit"><span id="event-seconds">00</span><span>Seconds</span></div>
+          <div class="event-countdown-unit"><span id="event-days">--</span><span>Days</span></div>
+          <div class="event-countdown-unit"><span id="event-hours">--</span><span>Hours</span></div>
+          <div class="event-countdown-unit"><span id="event-minutes">--</span><span>Minutes</span></div>
+          <div class="event-countdown-unit"><span id="event-seconds">--</span><span>Seconds</span></div>
         </div>
         <p class="event-countdown-date">Friday, December 11 · 5:00 PM EST</p>
       </section>
     </dialog>
 
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#top" aria-label="Ablaze Financial Consulting home">
@@ -147,41 +150,36 @@
           <span></span>
         </button>
         <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
-          <a href="#approach">Our approach</a>
-          <a href="#coverage">What we cover</a>
-          <a href="#faq">FAQs</a>
-          <a href="#about">About Margaret</a>
-          <a href="#moments">Team moments</a>
-          <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+          <a href="#approach">Insurance review</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#faq">Questions</a>
+          <a href="#about">Margaret</a>
+          <a href="#moments">Team events</a>
+          <a class="nav-cta btn btn--primary" href="#contact">Request a conversation <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
 
-    <div class="nature-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
     <main id="main-content">
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero" id="top" aria-labelledby="hero-title" data-enter>
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Independent guidance · Dumfries, Virginia</p>
-          <h1 id="hero-title">Feel good about what <em>comes next.</em></h1>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Independent insurance guidance · Northern Virginia</p>
+          <h1 id="hero-title">Insurance guidance<br>for <em>individuals and families.</em></h1>
           <p class="hero-intro">
-            Insurance decisions are personal. Let’s make them feel a little less complicated.
-            Margaret helps you understand what you have, what you need, and what your options really mean.
+            Margaret helps individuals and families review life insurance and health coverage,
+            understand annuity terms, and compare options before making a decision.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="mailto:margaret@ablazesolutions.net?subject=Let%27s%20start%20a%20conversation">
-              Start a conversation <span aria-hidden="true">↗</span>
+            <a class="button button-primary btn btn--primary btn--xl" href="mailto:margaret@ablazesolutions.net?subject=Request%20an%20insurance%20conversation">
+              Request a conversation <span aria-hidden="true">↗</span>
             </a>
-            <a class="text-link" href="#approach">See how it works <span aria-hidden="true">↓</span></a>
+            <a class="text-link link" href="#approach">Read the process <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-note">
-            <span class="note-stars" aria-hidden="true">✳</span>
-            <p>A thoughtful first conversation, with no pressure to decide on the spot.</p>
+            <p>First conversation: $0.</p>
           </div>
         </div>
-        <div class="hero-visual" data-tilt>
-          <span class="hero-orbit hero-orbit-one" aria-hidden="true"></span>
-          <span class="hero-orbit hero-orbit-two" aria-hidden="true"></span>
-          <span class="hero-orbit-glow" aria-hidden="true"></span>
+        <div class="hero-visual">
           <div class="portrait-frame">
             <img
               class="portrait"
@@ -193,65 +191,44 @@
               height="1084"
               fetchpriority="high"
             >
-            <div class="portrait-caption"><span class="caption-rule" aria-hidden="true"></span>Here to help you find clarity</div>
-          </div>
-          <div class="hero-stamp" aria-label="Personal guidance, no pressure">
-            <span class="stamp-star" aria-hidden="true">✳</span>
-            PERSONAL<br>GUIDANCE
-          </div>
-          <span class="hero-spark hero-spark-one" aria-hidden="true">✳</span>
-          <span class="hero-spark hero-spark-two" aria-hidden="true">✦</span>
-        </div>
-      </section>
-
-      <section class="quick-facts" aria-label="Ablaze at a glance">
-        <div class="facts-inner">
-          <div class="fact">
-            <span class="fact-icon" aria-hidden="true">01</span>
-            <p><strong>Independent agent</strong><br>Guidance that starts with your needs.</p>
-          </div>
-          <div class="fact">
-            <span class="fact-icon" aria-hidden="true">02</span>
-            <p><strong>Life · health · annuities</strong><br>Support across important life decisions.</p>
-          </div>
-          <div class="fact">
-            <span class="fact-icon" aria-hidden="true">03</span>
-            <p><strong>Northern Virginia</strong><br>Local and remote conversations available.</p>
           </div>
         </div>
       </section>
 
       <section class="approach section-shell section-pad" id="approach" aria-labelledby="approach-title">
         <div class="section-heading">
-          <p class="eyebrow">A more human way to plan</p>
-          <h2 id="approach-title">Start with your life.<br><em>Not a policy.</em></h2>
+          <h2 id="approach-title">Insurance review</h2>
+          <img
+            class="approach-photo"
+            src="seminar-team-meeting.webp"
+            alt="Two colleagues discussing a topic at a meeting"
+            width="768"
+            height="1023"
+            loading="lazy"
+          >
         </div>
         <div class="approach-copy">
           <p>
-            A new home, a growing family, a changing career—life moves, but insurance plans
-            often don’t. Together, we’ll look at what’s changed and make sense of the coverage
-            you already have before exploring what, if anything, comes next.
+            Life changes can affect the coverage you need. Margaret can review your current policies,
+            answer questions, and discuss other options only if there is a gap to address.
           </p>
-          <a class="text-link text-link-dark" href="#about">Get to know Margaret <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-dark" href="#about">Meet Margaret <span aria-hidden="true">↗</span></a>
         </div>
         <div class="steps-grid">
-          <article class="step-card" data-tilt>
+          <article class="step-card">
             <span class="step-number">01 <span aria-hidden="true">/</span></span>
-            <div class="step-icon step-icon-sun" aria-hidden="true">✳</div>
-            <h3>Tell your story</h3>
-            <p>What prompted the conversation? We’ll start with what matters to you and the people who count on you.</p>
+            <h3>Share your priorities</h3>
+            <p>Explain what prompted the conversation and what matters most to you.</p>
           </article>
-          <article class="step-card" data-tilt>
+          <article class="step-card">
             <span class="step-number">02 <span aria-hidden="true">/</span></span>
-            <div class="step-icon step-icon-leaf" aria-hidden="true">↗</div>
-            <h3>Get the full picture</h3>
-            <p>We’ll review what you have, what it needs to do, and where questions or gaps may be hiding.</p>
+            <h3>Review current coverage</h3>
+            <p>Look at existing policies, terms, and questions together.</p>
           </article>
-          <article class="step-card" data-tilt>
+          <article class="step-card">
             <span class="step-number">03 <span aria-hidden="true">/</span></span>
-            <div class="step-icon step-icon-line" aria-hidden="true">○</div>
-            <h3>Choose with clarity</h3>
-            <p>If there’s a gap worth closing, you’ll understand the options and trade-offs before making a decision.</p>
+            <h3>Discuss next steps</h3>
+            <p>If there is a gap, discuss options and trade-offs before deciding.</p>
           </article>
         </div>
       </section>
@@ -260,57 +237,43 @@
         <div class="section-shell">
           <div class="coverage-heading">
             <div>
-              <p class="eyebrow">Where we can help</p>
-              <h2 id="coverage-title">Clear answers for<br><em>big-life questions.</em></h2>
+              <h2 id="coverage-title">Life insurance, health coverage, and annuities</h2>
             </div>
-            <p>Every situation is different. These are a few of the conversations Margaret often has with individuals and families.</p>
+            <div class="coverage-image">
+              <img
+                src="seminar-margaret-speaker.webp"
+                alt="Margaret speaking to attendees at a seminar"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
           </div>
           <div class="coverage-grid">
-            <article class="coverage-card" data-tilt>
-              <span class="coverage-index">01 / PROTECT</span>
-              <div class="coverage-symbol" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M24 5.5 39 11v11c0 9.2-6.1 16.4-15 20.5C15.1 38.4 9 31.2 9 22V11l15-5.5Z" stroke="currentColor" stroke-width="1.7"/>
-                  <path d="M18 24.5c1.8-2.1 4-3.1 6-3.1s4.2 1 6 3.1M24 18.5v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                </svg>
-              </div>
+            <article class="coverage-card">
               <h3>Life insurance</h3>
-              <p>Understand how much protection your family may need, for how long, and what different policy types are designed to do.</p>
-              <a href="#guide" data-topic="life" aria-label="Explore life insurance questions">Explore this topic <span aria-hidden="true">↗</span></a>
+              <p>Understand how much protection your family may need, for how long, and how policy types differ.</p>
+              <a class="link" href="#guide" data-topic="life">Read questions <span aria-hidden="true">↗</span></a>
             </article>
-            <article class="coverage-card" data-tilt>
-              <span class="coverage-index">02 / PREPARE</span>
-              <div class="coverage-symbol" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M24 40s-15-8.6-15-20.1a8.8 8.8 0 0 1 15-6.2 8.8 8.8 0 0 1 15 6.2C39 31.4 24 40 24 40Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                  <path d="M15.5 24h5l2.7-5.2 3.5 10.4 2.4-5.2h3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
+            <article class="coverage-card">
               <h3>Health coverage</h3>
-              <p>Look beyond the monthly premium to understand how a plan’s costs and coverage could fit your needs.</p>
-              <a href="#guide" data-topic="health" aria-label="Explore health coverage questions">Explore this topic <span aria-hidden="true">↗</span></a>
+              <p>Compare premiums with deductibles, out-of-pocket costs, and covered care.</p>
+              <a class="link" href="#guide" data-topic="health">Read questions <span aria-hidden="true">↗</span></a>
             </article>
-            <article class="coverage-card" data-tilt>
-              <span class="coverage-index">03 / PLAN AHEAD</span>
-              <div class="coverage-symbol" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M10 37.5h28M14 32V19.5M24 32V10M34 32V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  <path d="m10 14 8-5 7 4 11-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="10" cy="14" r="2" fill="currentColor"/><circle cx="18" cy="9" r="2" fill="currentColor"/><circle cx="25" cy="13" r="2" fill="currentColor"/><circle cx="36" cy="7" r="2" fill="currentColor"/>
-                </svg>
-              </div>
+            <article class="coverage-card">
               <h3>Annuities</h3>
-              <p>Explore how annuities work, including the terms, timelines, and trade-offs that deserve a closer look.</p>
-              <a href="#guide" data-topic="annuities" aria-label="Explore annuity questions">Explore this topic <span aria-hidden="true">↗</span></a>
+              <p>Review income features, timelines, access rules, and contract trade-offs.</p>
+              <a class="link" href="#guide" data-topic="annuities">Read questions <span aria-hidden="true">↗</span></a>
             </article>
           </div>
           <div class="more-services">
-            <h3 class="more-services-title">Also part of the conversation</h3>
+            <h3 class="more-services-title">Related planning topics</h3>
             <ul class="more-services-list">
-              <li><strong>Indexed universal life (IUL)</strong><span>Permanent life insurance with a cash value component, and the trade-offs to understand first.</span></li>
-              <li><strong>Long-term care planning</strong><span>Ways to think about the cost of care later in life, and how families plan for it.</span></li>
-              <li><strong>College savings plans</strong><span>Options for setting aside money for education, and how they differ.</span></li>
-              <li><strong>Debt management</strong><span>A clearer view of what you owe and how it fits with protecting your family.</span></li>
+              <li><strong>Indexed universal life (IUL)</strong><span>Understand how permanent life insurance and cash value work, including the trade-offs.</span></li>
+              <li><strong>Long-term care planning</strong><span>Consider future care costs and the ways families prepare for them.</span></li>
+              <li><strong>College savings plans</strong><span>Review ways to save for education and how the options differ.</span></li>
+              <li><strong>Debt management</strong><span>See how existing debt fits into a broader household plan.</span></li>
             </ul>
           </div>
           <p class="coverage-note">Availability, features, underwriting, pricing, and eligibility vary by carrier, product, and jurisdiction.</p>
@@ -320,34 +283,32 @@
       <section class="guide-section section-pad" id="guide" aria-labelledby="guide-title">
         <div class="section-shell">
           <div class="guide-heading">
-            <p class="eyebrow">A helpful place to begin</p>
-            <h2 id="guide-title">What’s on <em>your mind?</em></h2>
-            <p>Pick a topic to see a few useful questions for a first conversation. No forms, no personal details—just a place to start.</p>
+            <h2 id="guide-title">Insurance questions<br><em>for your first conversation.</em></h2>
+            <p>Choose a topic to see useful questions to ask. Your selection stays in this browser.</p>
           </div>
           <div class="guide-card">
             <div class="guide-topline">
-              <span class="guide-step"><span class="guide-step-dot" aria-hidden="true"></span> YOUR CONVERSATION STARTER</span>
-              <span class="guide-privacy">Your choice stays in this browser.</span>
+              <span class="guide-step"><span class="guide-step-dot" aria-hidden="true"></span> Conversation guide</span>
             </div>
             <div class="topic-picker" role="group" aria-label="Choose a conversation topic">
-              <button class="topic-button" type="button" data-topic="life" aria-pressed="true" aria-controls="guide-result">
-                <span aria-hidden="true">✳</span> Life insurance
+              <button class="topic-button btn btn--secondary" type="button" data-topic="life" aria-pressed="true" aria-controls="guide-result">
+                Life insurance
               </button>
-              <button class="topic-button" type="button" data-topic="health" aria-pressed="false" aria-controls="guide-result">
-                <span aria-hidden="true">＋</span> Health coverage
+              <button class="topic-button btn btn--secondary" type="button" data-topic="health" aria-pressed="false" aria-controls="guide-result">
+                Health coverage
               </button>
-              <button class="topic-button" type="button" data-topic="annuities" aria-pressed="false" aria-controls="guide-result">
-                <span aria-hidden="true">↗</span> Annuities
+              <button class="topic-button btn btn--secondary" type="button" data-topic="annuities" aria-pressed="false" aria-controls="guide-result">
+                Annuities
               </button>
             </div>
             <div class="guide-result" id="guide-result" aria-live="polite" aria-atomic="true">
               <div class="guide-result-copy">
-                <span class="guide-result-label" id="guide-label">A GOOD PLACE TO START</span>
+                <span class="guide-result-label" id="guide-label">Conversation prompts</span>
                 <h3 id="guide-prompt">Who would you like your coverage to protect?</h3>
                 <p id="guide-description">There’s no quiz or right answer. These prompts can help you think about what you want to ask Margaret.</p>
               </div>
               <div class="guide-questions">
-                <h4>QUESTIONS YOU COULD ASK</h4>
+                <h4>Questions you could ask</h4>
                 <ul id="guide-questions">
                   <li>What do I already have through work or elsewhere?</li>
                   <li>How could I think about the length and amount of coverage?</li>
@@ -356,10 +317,10 @@
               </div>
             </div>
             <div class="guide-footer">
-              <span class="guide-disclaimer">General conversation prompts—not an insurance recommendation.</span>
+              <span class="guide-disclaimer">General prompts, not an insurance recommendation.</span>
               <div class="guide-actions">
-                <button class="button button-outline" id="guide-print" type="button">Print or save as PDF</button>
-                <a class="button button-primary" id="guide-contact" href="mailto:margaret@ablazesolutions.net?subject=Life%20insurance%20conversation">Request a conversation <span aria-hidden="true">↗</span></a>
+                <button class="button button-outline btn btn--secondary" id="guide-print" type="button">Print or save as PDF</button>
+                <a class="button button-primary btn btn--primary btn--xl" id="guide-contact" href="mailto:margaret@ablazesolutions.net?subject=Life%20insurance%20conversation">Request a conversation <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
@@ -368,9 +329,8 @@
 
       <section class="faq-section section-shell section-pad" id="faq" aria-labelledby="faq-title">
         <div class="faq-heading">
-          <p class="eyebrow">Good to know</p>
-          <h2 id="faq-title">Before we <em>talk.</em></h2>
-          <p>A few helpful notes about getting started.</p>
+          <h2 id="faq-title">Questions about insurance</h2>
+          <p>What to expect and what to prepare.</p>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -390,40 +350,35 @@
 
       <section class="about section-shell section-pad" id="about" aria-labelledby="about-title">
         <div class="about-portrait-wrap">
-          <div class="about-photo-accent" aria-hidden="true"></div>
           <img
-            src="margaret-portrait.webp"
-            alt="Margaret, founder of Ablaze Financial Consulting"
+            src="seminar-margaret-presentation.webp"
+            alt="Margaret presenting to an audience at a seminar"
             width="768"
-            height="1084"
+            height="1024"
             loading="lazy"
           >
-          <span class="about-photo-label">A NOTE FROM MARGARET</span>
         </div>
         <div class="about-copy">
-          <p class="eyebrow">A little about me</p>
-          <h2 id="about-title">Good guidance<br>starts with <em>listening.</em></h2>
+          <h2 id="about-title"><em>Margaret Yiadom</em></h2>
           <p>
-            I’m Margaret. I help families, business owners, and people approaching retirement
-            work out what they actually need from life insurance, health coverage, and annuities.
+            I’m an independent insurance agent serving Northern Virginia. I work with families,
+            business owners, and people approaching retirement on life insurance, health coverage,
+            and annuities.
           </p>
           <p>
-            There’s no one-size-fits-all answer—and sometimes the right move is to keep what you
-            have. My job is to help you understand the choices, so you can move forward feeling
-            informed, not rushed.
+            My role is to explain the available options, terms, and trade-offs. Sometimes the
+            right step is to keep your current coverage. You decide whether to make a change.
           </p>
-          <div class="signature">Margaret <span aria-hidden="true">✳</span></div>
-          <a class="text-link text-link-dark" href="#moments">See team moments <span aria-hidden="true">↓</span></a>
-          <a class="text-link text-link-dark" href="https://www.linkedin.com/in/margaret-yiadom-3b381825a" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-dark link" href="#moments">View team photos <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-dark link" href="https://www.linkedin.com/in/margaret-yiadom-3b381825a" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <section class="moments section-pad" id="moments" aria-labelledby="moments-title">
         <div class="moments-inner section-shell">
           <div class="moments-copy">
-            <p class="eyebrow">Meetings &amp; seminars</p>
-            <h2 id="moments-title">Growing <em>together.</em></h2>
-            <p>A look back at the meetings, seminars, and shared moments Margaret has had with her team. Select any photo to view it up close.</p>
+            <h2 id="moments-title">Team events and seminars</h2>
+            <p>Photos and recordings from team meetings, seminars, and recognition events. Select a photo to view it up close.</p>
           </div>
           <div class="moments-video-frame moments-video-frame--portrait">
             <video
@@ -437,7 +392,6 @@
               <source src="margaret-seminar-presentation.mp4?v=1" type="video/mp4">
               Your browser does not support embedded video. Please try opening this page in another browser.
             </video>
-            <span class="moments-video-caption">Margaret presenting at a seminar</span>
           </div>
           <div class="moments-video-list" aria-label="More seminar videos">
             <div class="moments-video-frame">
@@ -452,7 +406,6 @@
                 <source src="seminar-rising-stars.mp4" type="video/mp4">
                 Your browser does not support embedded video. Please try opening this page in another browser.
               </video>
-              <span class="moments-video-caption">Rising Stars recognition</span>
             </div>
             <div class="moments-video-frame">
               <video
@@ -466,246 +419,193 @@
                 <source src="seminar-recognition.mp4" type="video/mp4">
                 Your browser does not support embedded video. Please try opening this page in another browser.
               </video>
-              <span class="moments-video-caption">Celebrating team achievements</span>
             </div>
           </div>
           <div class="moments-gallery-tools">
             <div class="moments-filters" role="group" aria-label="Filter team photos">
-              <button class="moments-filter-button" type="button" data-gallery-filter="all" aria-pressed="true">All moments <span data-filter-count="all">36</span></button>
-              <button class="moments-filter-button" type="button" data-gallery-filter="seminar" aria-pressed="false">Seminars <span data-filter-count="seminar">16</span></button>
-              <button class="moments-filter-button" type="button" data-gallery-filter="team" aria-pressed="false">Team moments <span data-filter-count="team">16</span></button>
-              <button class="moments-filter-button" type="button" data-gallery-filter="recognition" aria-pressed="false">Recognition <span data-filter-count="recognition">4</span></button>
+              <button class="moments-filter-button btn btn--secondary" type="button" data-gallery-filter="all" aria-pressed="true">All photos</button>
+              <button class="moments-filter-button btn btn--secondary" type="button" data-gallery-filter="seminar" aria-pressed="false">Seminars</button>
+              <button class="moments-filter-button btn btn--secondary" type="button" data-gallery-filter="team" aria-pressed="false">Team</button>
+              <button class="moments-filter-button btn btn--secondary" type="button" data-gallery-filter="recognition" aria-pressed="false">Recognition</button>
             </div>
-            <p class="moments-gallery-count" id="moments-gallery-count" role="status" aria-live="polite">Showing 36 photos</p>
+            <p class="moments-gallery-count" id="moments-gallery-count" role="status" aria-live="polite">Showing 33 photos</p>
           </div>
           <ul class="moments-gallery" aria-label="Photos from team meetings and seminars">
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-group.webp" alt="Ablaze team members seated together at a seminar" width="1024" height="768" loading="lazy">
-                <figcaption>Team members gather for a seminar</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-session.webp" alt="Team members sitting together during a seminar session" width="1024" height="768" loading="lazy">
-                <figcaption>Learning together during a session</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-team-selfie.webp" alt="A team member shares a selfie from a seminar" width="1024" height="768" loading="lazy">
-                <figcaption>A candid moment between sessions</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-team-candid.webp" alt="Team members take a selfie together at a gathering" width="1024" height="768" loading="lazy">
-                <figcaption>Team time at a gathering</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-team-colleagues.webp" alt="Two team members share a moment at a seminar" width="768" height="1023" loading="lazy">
-                <figcaption>A moment with a teammate</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-event-team.webp" alt="Ablaze team members pose together at an event" width="768" height="1024" loading="lazy">
-                <figcaption>Together at a team event</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-team-stage.webp" alt="Ablaze team members stand together on a seminar stage" width="768" height="1024" loading="lazy">
-                <figcaption>Sharing the stage as a team</figcaption>
-              </figure>
-            </li>
-            <li data-category="team">
-              <figure class="moments-photo">
-                <img src="seminar-team-meeting.webp" alt="Two teammates share a moment at a meeting" width="768" height="1023" loading="lazy">
-                <figcaption>A moment with a teammate</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-audience.webp" alt="Team members attend a seminar with other participants" width="768" height="1024" loading="lazy">
-                <figcaption>Attending and connecting at a seminar</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-seated.webp" alt="Ablaze team members sit together before rows of seminar seats" width="1024" height="768" loading="lazy">
-                <figcaption>Settling in together for a seminar</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-group-photo.webp" alt="Ablaze team members pose together at a large conference" width="1024" height="768" loading="lazy">
-                <figcaption>The team together at a conference</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-team-colleagues-two.webp" alt="Margaret shares a seminar moment with a colleague" width="768" height="1024" loading="lazy">
-                <figcaption>Sharing a moment with a colleague</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-attending.webp" alt="Team members connect with other conference attendees" width="1024" height="768" loading="lazy">
-                <figcaption>Connecting with fellow attendees</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="seminar-team-latest-event.webp" alt="Ablaze team members gather for a group photo at an event" width="1024" height="768" loading="lazy">
-                <figcaption>A team gathering at an event</figcaption>
               </figure>
             </li>
             <li data-category="recognition">
               <figure class="moments-photo">
                 <img src="event-team-recognition.webp" alt="A colleague presents a recognition gift to a team member" width="768" height="1024" loading="lazy">
-                <figcaption>Celebrating a team recognition</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-speaker-audience.webp" alt="A seminar speaker greets the audience from the front of the room" width="768" height="1024" loading="lazy">
-                <figcaption>Sharing a moment with the audience</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-presenter.webp" alt="A presenter speaks into a microphone during a seminar" width="768" height="1024" loading="lazy">
-                <figcaption>Taking the stage to share ideas</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-attendees-table.webp" alt="Seminar attendees sit together around a table" width="1024" height="768" loading="lazy">
-                <figcaption>Listening and learning together</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-networking-table.webp" alt="Guests gather around tables during a team event" width="1024" height="768" loading="lazy">
-                <figcaption>Connecting around the table</figcaption>
               </figure>
             </li>
             <li data-category="recognition">
               <figure class="moments-photo">
                 <img src="event-team-ceremony.webp" alt="Colleagues gather to recognize a team member at an event" width="1024" height="768" loading="lazy">
-                <figcaption>A moment of recognition</figcaption>
               </figure>
             </li>
             <li data-category="recognition">
               <figure class="moments-photo">
                 <img src="event-recognition-moment.webp" alt="Team members applaud during a recognition presentation" width="1024" height="768" loading="lazy">
-                <figcaption>Applauding a colleague's achievement</figcaption>
               </figure>
             </li>
             <li data-category="recognition">
               <figure class="moments-photo">
                 <img src="event-team-celebration.webp" alt="Team members share a celebratory moment at an event" width="1024" height="768" loading="lazy">
-                <figcaption>Sharing in the celebration</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-gathering-stage.webp" alt="Colleagues gather together during a seminar" width="1024" height="768" loading="lazy">
-                <figcaption>Coming together at a seminar</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-team-colleagues.webp" alt="Colleagues stand together during a team event" width="1024" height="768" loading="lazy">
-                <figcaption>Sharing the occasion with colleagues</figcaption>
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-margaret-speaker.webp" alt="Margaret speaks to attendees during a seminar" width="768" height="1024" loading="lazy">
-                <figcaption>Margaret sharing her perspective</figcaption>
-              </figure>
-            </li>
-            <li data-category="seminar">
-              <figure class="moments-photo">
-                <img src="seminar-margaret-presentation.webp" alt="Margaret presents during a seminar" width="768" height="1024" loading="lazy">
-                <figcaption>Presenting at a team seminar</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-networking.webp" alt="Guests connect during a team seminar" width="1024" height="768" loading="lazy">
-                <figcaption>Conversations between sessions</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="seminar-team-discussion.webp" alt="Guests gather and talk during a team event" width="768" height="1024" loading="lazy">
-                <figcaption>Sharing ideas together</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-conference-selfie.webp" alt="Team members take a group selfie at a conference" width="1024" height="768" loading="lazy">
-                <figcaption>A group moment at the conference</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-team-portrait.webp" alt="A team member enjoys a sunny moment outdoors" width="768" height="1024" loading="lazy">
-                <figcaption>A sunny moment between events</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-audience-selfie.webp" alt="Margaret takes a selfie with fellow attendees at an event" width="768" height="1023" loading="lazy">
-                <figcaption>Enjoying the event with fellow attendees</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-team-selfie.webp" alt="Margaret shares a smiling selfie with two colleagues" width="768" height="1023" loading="lazy">
-                <figcaption>A happy moment with colleagues</figcaption>
               </figure>
             </li>
             <li data-category="seminar">
               <figure class="moments-photo">
                 <img src="event-stage-audience.webp" alt="An audience listens closely during a live seminar presentation" width="768" height="1024" loading="lazy">
-                <figcaption>Focused attention in the room</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-team-pose.webp" alt="Ablaze team members pose together for a clean group photograph" width="768" height="1024" loading="lazy">
-                <figcaption>A polished team pose at the event</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-crowd-selfie.webp" alt="A crowd of team members takes a group selfie together" width="768" height="1023" loading="lazy">
-                <figcaption>A lively group selfie</figcaption>
               </figure>
             </li>
             <li data-category="team">
               <figure class="moments-photo">
                 <img src="event-outdoor-portrait.webp" alt="Margaret and colleagues enjoy a warm outdoor portrait together" width="768" height="1024" loading="lazy">
-                <figcaption>Warm sunlight and a quick portrait break</figcaption>
               </figure>
             </li>
           </ul>
           <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Team photo viewer">
             <div class="photo-lightbox-toolbar">
               <span id="photo-lightbox-count" aria-live="polite"></span>
-              <button class="photo-lightbox-close" id="photo-lightbox-close" type="button">Close <span aria-hidden="true">×</span></button>
+              <button class="photo-lightbox-close btn btn--secondary" id="photo-lightbox-close" type="button">Close <span aria-hidden="true">×</span></button>
             </div>
             <img class="photo-lightbox-image" id="photo-lightbox-image" alt="">
             <div class="photo-lightbox-footer">
-              <button class="photo-lightbox-nav" id="photo-lightbox-previous" type="button"><span aria-hidden="true">←</span> Previous</button>
-              <p id="photo-lightbox-caption" aria-live="polite"></p>
-              <button class="photo-lightbox-nav" id="photo-lightbox-next" type="button">Next <span aria-hidden="true">→</span></button>
+              <button class="photo-lightbox-nav btn btn--secondary" id="photo-lightbox-previous" type="button"><span aria-hidden="true">←</span> Previous</button>
+              <button class="photo-lightbox-nav btn btn--secondary" id="photo-lightbox-next" type="button">Next <span aria-hidden="true">→</span></button>
             </div>
           </dialog>
         </div>
@@ -714,13 +614,12 @@
       <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
         <div class="contact-inner section-shell">
           <div class="contact-copy">
-            <p class="eyebrow eyebrow-light"><span class="eyebrow-mark" aria-hidden="true"></span> Your next step can be simple</p>
-            <h2 id="contact-title">Let’s make sense<br>of <em>what matters.</em></h2>
-            <p>Request a time to talk by email or phone. There’s no charge for an initial conversation, and nothing has to be decided in it.</p>
+            <h2 id="contact-title">Contact Margaret</h2>
+            <p>First conversation: $0. Email or call Margaret to arrange a time.</p>
             <p class="contact-privacy">Please don’t email sensitive health, financial, or policy details. You can discuss what you’re comfortable sharing in a conversation.</p>
             <div class="contact-actions">
-              <a class="button button-light" href="mailto:margaret@ablazesolutions.net?subject=Request%20a%20conversation&amp;body=Hi%20Margaret%2C%0A%0AI%27d%20like%20to%20request%20a%20time%20to%20talk.%20Please%20let%20me%20know%20what%20works%20for%20you.%0A%0AThank%20you.">Request a conversation <span aria-hidden="true">↗</span></a>
-              <a class="button button-contact-whatsapp" href="https://wa.me/qr/BQENWKMA5XZ5C1" target="_blank" rel="noreferrer">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+              <a class="button button-light btn btn--primary btn--xl" href="mailto:margaret@ablazesolutions.net?subject=Request%20a%20conversation&amp;body=Hi%20Margaret%2C%0A%0AI%27d%20like%20to%20request%20a%20time%20to%20talk.%20Please%20let%20me%20know%20what%20works%20for%20you.%0A%0AThank%20you.">Request a conversation <span aria-hidden="true">↗</span></a>
+              <a class="button button-contact-whatsapp btn btn--secondary" href="https://wa.me/qr/BQENWKMA5XZ5C1" target="_blank" rel="noreferrer">Message on WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="contact-details">
@@ -748,27 +647,26 @@
                   <option>Any time</option>
                 </select>
               </label>
-              <button class="button button-light" type="submit">Prepare my email <span aria-hidden="true">↗</span></button>
+              <button class="button button-light btn btn--primary" type="submit">Prepare my email <span aria-hidden="true">↗</span></button>
               <p class="form-note">This opens your email app with your request filled in. Please don’t include sensitive health, financial, or policy details.</p>
             </form>
             <div class="contact-detail">
-              <span class="contact-detail-label">EMAIL</span>
+              <span class="contact-detail-label">Email</span>
               <a href="mailto:margaret@ablazesolutions.net">margaret@ablazesolutions.net</a>
             </div>
             <div class="contact-detail">
-              <span class="contact-detail-label">CALL</span>
+              <span class="contact-detail-label">Call</span>
               <a href="tel:+17033109458">(703) 310-9458</a>
             </div>
             <div class="contact-detail">
-              <span class="contact-detail-label">WHATSAPP</span>
+              <span class="contact-detail-label">WhatsApp</span>
               <a href="https://wa.me/qr/BQENWKMA5XZ5C1" target="_blank" rel="noreferrer">Chat with Margaret on WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
             <div class="contact-detail">
-              <span class="contact-detail-label">BASED IN</span>
+              <span class="contact-detail-label">Based in</span>
               <p>Dumfries, Virginia<br>Serving Northern Virginia and remotely where licensing allows.</p>
             </div>
           </div>
-          <span class="contact-spark" aria-hidden="true">✳</span>
         </div>
       </section>
     </main>
@@ -785,20 +683,20 @@
               loading="lazy"
             >
           </a>
-          <p>Helping you make thoughtful decisions about protection, health, and the future.</p>
-          <a class="footer-social" href="https://www.linkedin.com/in/margaret-yiadom-3b381825a" target="_blank" rel="noreferrer" aria-label="Margaret on LinkedIn">in <span aria-hidden="true">↗</span></a>
+          <p>Insurance guidance on life, health, and annuity coverage.</p>
+          <a class="footer-social link" href="https://www.linkedin.com/in/margaret-yiadom-3b381825a" target="_blank" rel="noreferrer">LinkedIn profile</a>
         </div>
         <div class="footer-links">
-          <h2>EXPLORE</h2>
-          <a href="#approach">Our approach</a>
-          <a href="#coverage">What we cover</a>
-          <a href="#faq">FAQs</a>
+          <h2>Sections</h2>
+          <a href="#approach">Approach</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#faq">Questions</a>
           <a href="#about">About Margaret</a>
-          <a href="#moments">Team moments</a>
+          <a href="#moments">Photos</a>
           <a href="#contact">Contact</a>
         </div>
         <div class="footer-links">
-          <h2>GET IN TOUCH</h2>
+          <h2>Contact</h2>
           <a href="mailto:margaret@ablazesolutions.net">margaret@ablazesolutions.net</a>
           <a href="tel:+17033109458">(703) 310-9458</a>
           <a href="https://wa.me/qr/BQENWKMA5XZ5C1" target="_blank" rel="noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -812,16 +710,16 @@
     </footer>
     <nav class="mobile-contact-bar" aria-label="Quick contact">
       <a
-        class="mobile-contact-email"
-        href="mailto:margaret@ablazesolutions.net?subject=Let%27s%20start%20a%20conversation"
+        class="mobile-contact-email btn btn--primary"
+        href="mailto:margaret@ablazesolutions.net?subject=Request%20a%20conversation"
       >
-        Email Margaret <span aria-hidden="true">↗</span>
+        Request a conversation <span aria-hidden="true">↗</span>
       </a>
-      <a class="mobile-contact-call" href="tel:+17033109458" aria-label="Call Margaret at (703) 310-9458">
+      <a class="mobile-contact-call btn btn--secondary" href="tel:+17033109458" aria-label="Call Margaret at (703) 310-9458">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M7.2 3.8h3l1.5 4-2 1.7a15 15 0 0 0 4.8 4.8l1.7-2 4 1.5v3c0 1.1-.9 2-2 2A15.2 15.2 0 0 1 5.2 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        Call
+        Call Margaret
       </a>
     </nav>
     <section class="print-guide" id="printable-guide" aria-hidden="true">
